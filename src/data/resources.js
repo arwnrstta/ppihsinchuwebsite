@@ -196,16 +196,20 @@ import { tags } from './resourceTags.js'
  *   Update "title", "edition", "url" and the thumbnail.
  */
 /*
- * NEED HELP? REPORT A PROBLEM
- * ---------------------------
- * The block at the bottom of the Student Resources section (also linked
- * from Connect With Us). Its texts are in src/locales/, under
- * "resources" -> "report".
+ * NEED HELP?
+ * ----------
+ * The "Need help?" section (#help, src/sections/Help.jsx), linked from the
+ * navbar, the footer, Connect With Us and the emergency hotlines. Its texts
+ * are in src/locales/, under "help".
  *
- *   formUrl  - the complaint form, opened in a new tab
- *   hotlines - WhatsApp numbers shown under it: the number as visitors
- *              should read it, and its wa.me link (digits only, with the
- *              country code and no "+").
+ *   formUrl          - the complaint form, opened in a new tab
+ *   hotlines         - WhatsApp numbers: the number as visitors should read
+ *                      it, and its wa.me link (digits only, with the
+ *                      country code and no "+").
+ *   emergencyNumbers - the tap-to-call row: ids of hotlines in the
+ *                      "Healthcare & Emergency" category below, so each
+ *                      number is written only once. Their short labels are
+ *                      in src/locales/, under "help" -> "numbers".
  */
 export const reportProblem = {
   formUrl:
@@ -214,6 +218,7 @@ export const reportProblem = {
     { number: '+886 901 132 000', whatsappUrl: 'https://wa.me/886901132000' },
     { number: '+886 987 587 000', whatsappUrl: 'https://wa.me/886987587000' },
   ],
+  emergencyNumbers: ['police', 'fire-ambulance', 'protection-hotline', 'mental-health-hotline'],
 }
 
 export const guidebook = {

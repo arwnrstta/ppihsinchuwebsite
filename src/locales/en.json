@@ -17,6 +17,7 @@
     "resources": "Resources",
     "gallery": "Gallery",
     "connect": "Connect With Us",
+    "help": "Need help?",
     "mainLabel": "Main",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -33,7 +34,13 @@
   "hero": {
     "button": "Explore the community",
     "imageAlt": "A historic gate tower in Hsinchu with a red tiled roof",
-    "marquee": ["Community", "Culture", "Connection", "Hsinchu", "Indonesia"]
+    "marquee": [
+      "Community",
+      "Culture",
+      "Connection",
+      "Hsinchu",
+      "Indonesia"
+    ]
   },
   "video": {
     "eyebrow": "Community highlight",
@@ -268,14 +275,6 @@
     "listingCount_other": "{{count}} places",
     "allTypes": "All",
     "otherHotlines": "Other useful hotlines",
-    "report": {
-      "title": "Need help? Report a problem",
-      "text": "Indonesian students at our campuses can ask PPI Hsinchu for help, support, or advice. Reports are handled only by designated PPI Hsinchu officers and are not shared without your consent. We reply within 2×24 hours.",
-      "openForm": "Open the complaint form",
-      "kdeiTitle": "KDEI Taipei hotline (WhatsApp)",
-      "whatsapp": "Chat on WhatsApp",
-      "emergency": "In an emergency, call 110 (police) or 119 (fire and ambulance) first."
-    },
     "emergencyUnverified": "We are still confirming these numbers with official sources. Use the official links to double-check.",
     "lineTypes": {
       "information": "Information line, not for emergencies",
@@ -315,6 +314,25 @@
       "emptyText": "Try another type or area, or clear the filters to see everything.",
       "suggestPlace": "Suggest a place",
       "nearCampus": "Near {{campuses}}"
+    },
+    "helpLink": "Need support or want to report a problem? Get help"
+  },
+  "help": {
+    "label": "Need help?",
+    "title": "Report a problem or ask for support",
+    "text": "Indonesian students at our campuses can ask PPI Hsinchu for help, support, or advice. Reports are handled only by designated PPI Hsinchu officers and are not shared without your consent. We reply within 2×24 hours.",
+    "openForm": "Open the complaint form",
+    "kdeiTitle": "KDEI Taipei hotline (WhatsApp)",
+    "whatsapp": "Chat on WhatsApp",
+    "emergencyTitle": "Emergency numbers",
+    "emergency": "In an emergency, call 110 or 119 first. Tap a number to call.",
+    "call": "Call",
+    "allHotlines": "All hotlines in Healthcare & Emergency",
+    "numbers": {
+      "police": "Police",
+      "fire-ambulance": "Fire & ambulance",
+      "protection-hotline": "Abuse & violence",
+      "mental-health-hotline": "Mental health"
     }
   },
   "gallery": {
@@ -378,6 +396,7 @@
     "navLabel": "Footer",
     "explore": "Explore",
     "currentCabinet": "Current cabinet",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "helpLink": "Need help? Report a problem"
   }
 }

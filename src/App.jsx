@@ -6,6 +6,7 @@ import About from './sections/About.jsx'
 import Contact from './sections/Contact.jsx'
 import Events from './sections/Events.jsx'
 import Gallery from './sections/Gallery.jsx'
+import Help from './sections/Help.jsx'
 import Home from './sections/Home.jsx'
 import FeaturedPartners from './sections/home/FeaturedPartners.jsx'
 import Partners from './sections/Partners.jsx'
@@ -18,8 +19,8 @@ import { hasActivePartners } from './utils/partnerHelpers.js'
  * APP
  * ---
  * The whole website is one page made of sections stacked in this order:
- * Home, About, Events, Resources, Gallery, Connect With Us, and (only when
- * there are featured partners) Our Official Partners.
+ * Home, About, Events, Resources, Need help? (#help), Gallery, Connect With
+ * Us, and (only when there are featured partners) Our Official Partners.
  *
  * There is one extra page, Our Partners (/partners), shown only while at
  * least one official partner is active (see src/data/partners.js). With no
@@ -63,6 +64,37 @@ export default function App() {
     }
   }, [currentPage, partnersAvailable])
 
+  /*
+   * A link straight to a section (e.g. https://ppihsinchu.org/#help, shared
+   * on Instagram or LINE): the browser cannot jump there by itself, because
+   * the sections only exist once React has drawn them. Jump right after the
+   * first render (instantly: a smooth scroll would aim at where the section
+   * was when it started). Then, for a few seconds, jump again whenever the
+   * page grows, as images and the campus map load above the section,
+   * unless the visitor has started scrolling or tapping by then.
+   * A refresh is left alone, so the browser keeps its scroll position.
+   */
+  useEffect(() => {
+    const sectionId = decodeURIComponent(window.location.hash.slice(1))
+    const navigationType = performance.getEntriesByType?.('navigation')[0]?.type
+    if (!sectionId || navigationType === 'reload') return undefined
+
+    const jump = () => document.getElementById(sectionId)?.scrollIntoView({ behavior: 'instant' })
+    const observer = new ResizeObserver(jump)
+    const userEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+    const timer = window.setTimeout(stop, 4000)
+    function stop() {
+      observer.disconnect()
+      window.clearTimeout(timer)
+      userEvents.forEach((name) => window.removeEventListener(name, stop))
+    }
+
+    jump()
+    observer.observe(document.body)
+    userEvents.forEach((name) => window.addEventListener(name, stop, { passive: true }))
+    return stop
+  }, [])
+
   // After moving between pages, start at the top, or at the section named
   // in the address (e.g. "#about" when coming back from /partners).
   // Nothing happens on the first load, so the browser keeps its own scroll
@@ -89,6 +121,12 @@ export default function App() {
   function showAboutTab(tabId) {
     setAboutTab(tabId)
     goToSection('about')
+  }
+
+  // "All hotlines" in the Need help? section opens Healthcare & Emergency.
+  function showHotlines() {
+    setResourceCategoryId('health')
+    goToSection('hotlines')
   }
 
   function showGalleryYear(year) {
@@ -143,6 +181,7 @@ export default function App() {
             activeCategoryId={resourceCategoryId}
             onCategoryChange={setResourceCategoryId}
           />
+          <Help onShowHotlines={showHotlines} />
           <Gallery selectedYear={selectedYear} onSelectYear={setSelectedYear} />
           <Contact />
           <FeaturedPartners />

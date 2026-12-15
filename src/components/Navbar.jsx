@@ -26,10 +26,13 @@ import './Navbar.css'
  * - The link for the section currently on screen is highlighted (on the
  *   homepage only; other pages such as /partners highlight nothing).
  * - The language switcher sits on the right (inside the panel on mobile).
+ * - "Need help?" (#help) is a small red outlined pill at the far right; in
+ *   the mobile panel it comes first, set apart from the other links.
  */
 
 // Created once, outside the component, so the list stays the same between renders.
-const sectionIds = navigation.map((item) => item.id)
+// "help" is watched too, so no menu link stays highlighted over that section.
+const sectionIds = [...navigation.map((item) => item.id), 'help']
 
 /*
  * DROPDOWN CONTENTS
@@ -219,6 +222,16 @@ export default function Navbar({ isHomePage = true, onDropdownSelect }) {
               {t(`nav.${contactLink.id}`)}
             </a>
           </div>
+
+          <a
+            href="#help"
+            className={`navbar__help ${activeSectionId === 'help' ? 'is-active' : ''}`}
+            aria-current={activeSectionId === 'help' ? 'true' : undefined}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            <Icon name="shield" size={16} />
+            {t('nav.help')}
+          </a>
         </nav>
       </div>
     </header>

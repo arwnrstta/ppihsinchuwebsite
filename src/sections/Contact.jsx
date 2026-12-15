@@ -39,7 +39,7 @@ export default function Contact() {
           <SocialLinks variant="cards" />
 
           {/* Leads to "Need help? Report a problem" in Student Resources. */}
-          <a href="#report-a-problem" className="contact__help-link">
+          <a href="#help" className="contact__help-link">
             <Icon name="shield" size={18} />
             {t('contact.reportLink')}
             <Icon name="arrowRight" size={18} />

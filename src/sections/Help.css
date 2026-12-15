@@ -1,0 +1,193 @@
+/* "Need help?": a single card, shorter than the other sections. */
+.help {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* Explanation and form on the left, WhatsApp hotline on the right, emergency numbers below. */
+.help__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 1px solid var(--color-line);
+  border-left: 5px solid var(--color-red);
+  border-radius: var(--radius-large);
+  background: var(--color-white);
+}
+
+.help__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.help__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+.help__text {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.help__text .eyebrow {
+  margin-bottom: -0.4rem;
+}
+
+.help__title {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 800;
+}
+
+.help__side {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.help__side-title {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gray);
+}
+
+.help__whatsapp {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Large, easy-to-tap WhatsApp numbers. */
+.help__pill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.6rem 1rem;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: border-color var(--duration-medium) var(--ease-smooth);
+}
+
+.help__pill:hover {
+  border-color: var(--color-red);
+}
+
+.help__pill svg {
+  color: var(--color-red);
+}
+
+/* ----- Emergency numbers: one compact row across the card ----- */
+
+.help__emergency {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.85rem;
+  padding-top: clamp(1.25rem, 3vw, 1.75rem);
+  border-top: 1px solid var(--color-line);
+}
+
+.help__emergency-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+}
+
+.help__emergency-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-crimson);
+}
+
+.help__emergency-note svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.help__numbers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+/* Number on top, what it is for underneath; the whole tile calls. */
+.help__number {
+  display: grid;
+  align-content: center;
+  gap: 0.1rem;
+  min-height: 64px;
+  height: 100%;
+  padding: 0.6rem 1rem;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-medium);
+  background: var(--color-cream);
+  text-decoration: none;
+  transition: border-color var(--duration-medium) var(--ease-smooth);
+}
+
+.help__number:hover {
+  border-color: var(--color-red);
+}
+
+.help__number-digits {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-red);
+  font-variant-numeric: tabular-nums;
+}
+
+.help__number-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-gray);
+}
+
+.help__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  justify-self: start;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .help__card {
+    grid-template-columns: 1fr;
+  }
+
+  .help__numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .help__main {
+    flex-direction: column;
+  }
+
+  .help__text .button {
+    width: 100%;
+  }
+}

@@ -173,6 +173,31 @@
   font-size: 0.9rem;
 }
 
+/* "Need help?": a small outlined red pill, set apart from the menu links. */
+.navbar__help {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border: 1.5px solid var(--color-red);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-red);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-smooth),
+    color var(--duration-fast) var(--ease-smooth);
+}
+
+.navbar__help:hover,
+.navbar__help.is-active {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
 .navbar__toggle {
   display: none;
   place-items: center;
@@ -187,9 +212,10 @@
 
 /*
  * The breakpoint is wide enough for the longest language (Indonesian) to
- * fit the full menu, the language switcher and the button on one line.
+ * fit the full menu, the language switcher, the button and "Need help?" on
+ * one line (it needs about 1280px). Keep LanguageSwitcher.css in step.
  */
-@media (max-width: 1120px) {
+@media (max-width: 1300px) {
   .navbar__toggle {
     display: grid;
   }
@@ -224,7 +250,19 @@
 
   .navbar__links {
     flex-direction: column;
+    /* Separates the links from "Need help?" above them. */
+    padding-top: 0.25rem;
+    border-top: 1px solid var(--color-line);
   }
+
+  /* First in the panel, above the line. */
+  .navbar__help {
+    order: -1;
+    justify-content: center;
+    min-height: 48px;
+    font-size: 1rem;
+  }
+
 
   .navbar__link {
     padding: 0.85rem 0;

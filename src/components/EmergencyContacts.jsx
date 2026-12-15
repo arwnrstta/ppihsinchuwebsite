@@ -21,6 +21,9 @@ import './EmergencyContacts.css'
  *   contacts - the emergency cards from src/utils/resourceHelpers.js. Each
  *              one is guaranteed to have a valid phone number.
  *
+ * The block has the id "hotlines" (the "Need help?" section links to it)
+ * and itself links to "Need help?" (#help) for reporting a problem.
+ *
  * Deliberately plain: no fold-outs and no hover motion, so a number can be
  * found and called as quickly as possible.
  */
@@ -205,7 +208,7 @@ export default function EmergencyContacts({ contacts }) {
   if (contacts.length === 0) return null
 
   return (
-    <section className="emergency" aria-labelledby={headingId}>
+    <section id="hotlines" className="emergency" aria-labelledby={headingId}>
       <div className="emergency__header">
         <h3 id={headingId} className="emergency__title">
           <Icon name="phone" size={20} />
@@ -217,6 +220,11 @@ export default function EmergencyContacts({ contacts }) {
             {t('resources.emergencyUnverified')}
           </p>
         )}
+        <a href="#help" className="text-link emergency__help">
+          <Icon name="shield" size={16} />
+          {/* The arrow is text, so it stays after the last word when the line wraps. */}
+          <span>{t('resources.helpLink')} →</span>
+        </a>
       </div>
 
       {primary.length > 0 && (

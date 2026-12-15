@@ -69,6 +69,21 @@
   opacity: 0.6;
 }
 
+/* "Need help? Report a problem →" under the message. */
+.footer__help {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: var(--color-white);
+  text-underline-offset: 4px;
+}
+
+.footer__help:hover {
+  color: var(--cabinet-soft);
+}
+
 .footer__links {
   display: grid;
   gap: 0.15rem;

@@ -5,7 +5,6 @@ import GuidebookTile from '../components/GuidebookTile.jsx'
 import Icon from '../components/Icon.jsx'
 import PlaceDirectory from '../components/PlaceDirectory.jsx'
 import PlaceholderBadge from '../components/PlaceholderBadge.jsx'
-import ReportProblem from '../components/ReportProblem.jsx'
 import ResourceCard from '../components/ResourceCard.jsx'
 import ResourceSection from '../components/ResourceSection.jsx'
 import Reveal from '../components/Reveal.jsx'
@@ -269,8 +268,6 @@ export default function Resources({ activeCategoryId, onCategoryChange }) {
           </>
         )}
 
-        {/* Student protection and complaints (linked from Connect With Us). */}
-        <ReportProblem />
       </div>
     </section>
   )

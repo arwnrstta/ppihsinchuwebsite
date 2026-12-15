@@ -44,6 +44,9 @@ export default function Footer({ backToTopId = 'home' }) {
               </div>
             </div>
             <p className="footer__message">{t('footer.message')}</p>
+            <a href="#help" className="footer__help">
+              {t('footer.helpLink')} →
+            </a>
           </div>
 
           <nav aria-label={t('footer.navLabel')}>

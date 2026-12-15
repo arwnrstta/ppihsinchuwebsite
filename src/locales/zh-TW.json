@@ -17,6 +17,7 @@
     "resources": "學生資源",
     "gallery": "相簿",
     "connect": "聯絡我們",
+    "help": "需要協助？",
     "mainLabel": "主選單",
     "openMenu": "開啟選單",
     "closeMenu": "關閉選單",
@@ -159,8 +160,8 @@
     "Anggota Divisi Publikasi dan Dokumentasi": "文宣紀錄組組員",
     "Anggota Divisi Sosial dan Budaya": "社會文化組組員",
     "Anggota Divisi Sponsorship dan Partnership": "合作與贊助組組員",
-    "Anggota Divisi Internal" : "內務部組員",
-    "Anggota Divisi Media, Publikasi, dan IT" : "媒體、宣傳與資訊科技部組員"
+    "Anggota Divisi Internal": "內務部組員",
+    "Anggota Divisi Media, Publikasi, dan IT": "媒體、宣傳與資訊科技部組員"
   },
   "events": {
     "label": "近期動態",
@@ -266,14 +267,6 @@
     "listingCount_other": "{{count}} 個地點",
     "allTypes": "全部",
     "otherHotlines": "其他實用專線",
-    "report": {
-      "title": "需要協助嗎？通報問題",
-      "text": "在我們各校就讀的印尼學生，都可以向 PPI Hsinchu 尋求協助、支持或諮詢。通報僅由 PPI Hsinchu 指定的幹部處理，未經你同意不會對外分享。我們會在 2×24 小時內回覆。",
-      "openForm": "開啟申訴表單",
-      "kdeiTitle": "駐台北印尼經濟貿易代表處（KDEI Taipei）熱線（WhatsApp）",
-      "whatsapp": "透過 WhatsApp 聯絡",
-      "emergency": "遇到緊急狀況，請先撥打 110（警察）或 119（消防與救護）。"
-    },
     "emergencyUnverified": "我們仍在向官方來源確認這些號碼，請透過官方連結再次確認。",
     "lineTypes": {
       "information": "諮詢專線，非緊急求助",
@@ -313,6 +306,25 @@
       "emptyText": "試試其他類型或地區，或清除篩選以查看全部。",
       "suggestPlace": "推薦地點",
       "nearCampus": "鄰近{{campuses}}"
+    },
+    "helpLink": "需要支援或想通報問題？前往求助專區"
+  },
+  "help": {
+    "label": "需要協助？",
+    "title": "通報問題或尋求協助",
+    "text": "在我們各校就讀的印尼學生，都可以向 PPI Hsinchu 尋求協助、支持或諮詢。通報僅由 PPI Hsinchu 指定的幹部處理，未經你同意不會對外分享。我們會在 2×24 小時內回覆。",
+    "openForm": "開啟申訴表單",
+    "kdeiTitle": "駐台北印尼經濟貿易代表處（KDEI Taipei）熱線（WhatsApp）",
+    "whatsapp": "透過 WhatsApp 聯絡",
+    "emergencyTitle": "緊急電話",
+    "emergency": "遇到緊急狀況，請先撥打 110 或 119。點選號碼即可撥號。",
+    "call": "撥打",
+    "allHotlines": "查看「醫療與緊急狀況」中的所有專線",
+    "numbers": {
+      "police": "警察",
+      "fire-ambulance": "消防與救護",
+      "protection-hotline": "家暴與性侵害",
+      "mental-health-hotline": "心理健康"
     }
   },
   "gallery": {
@@ -376,6 +388,7 @@
     "navLabel": "頁尾",
     "explore": "網站導覽",
     "currentCabinet": "本屆內閣",
-    "backToTop": "回到頂端"
+    "backToTop": "回到頂端",
+    "helpLink": "需要協助？通報問題"
   }
 }

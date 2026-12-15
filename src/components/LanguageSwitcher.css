@@ -109,7 +109,7 @@
  * In the mobile menu the switcher is on the left, so its list lines up
  * with the left edge instead of the right.
  */
-@media (max-width: 1120px) {
+@media (max-width: 1300px) {
   .language-switcher__list {
     right: auto;
     left: 0;

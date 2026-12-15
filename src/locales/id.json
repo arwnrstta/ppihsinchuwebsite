@@ -17,6 +17,7 @@
     "resources": "Informasi",
     "gallery": "Galeri",
     "connect": "Hubungi Kami",
+    "help": "Butuh bantuan?",
     "mainLabel": "Utama",
     "openMenu": "Buka menu",
     "closeMenu": "Tutup menu",
@@ -33,7 +34,13 @@
   "hero": {
     "button": "Jelajahi komunitas",
     "imageAlt": "Gerbang kota bersejarah di Hsinchu dengan atap genting merah",
-    "marquee": ["Komunitas", "Budaya", "Kebersamaan", "Hsinchu", "Indonesia"]
+    "marquee": [
+      "Komunitas",
+      "Budaya",
+      "Kebersamaan",
+      "Hsinchu",
+      "Indonesia"
+    ]
   },
   "video": {
     "eyebrow": "Sorotan komunitas",
@@ -264,14 +271,6 @@
     "listingCount_other": "{{count}} tempat",
     "allTypes": "Semua",
     "otherHotlines": "Layanan telepon lain yang berguna",
-    "report": {
-      "title": "Butuh bantuan? Laporkan masalah",
-      "text": "Mahasiswa Indonesia di kampus-kampus kami dapat meminta bantuan, pendampingan, atau konsultasi kepada PPI Hsinchu. Laporan hanya ditangani oleh pengurus PPI Hsinchu yang ditunjuk dan tidak dibagikan tanpa persetujuanmu. Kami membalas dalam 2×24 jam.",
-      "openForm": "Buka formulir pengaduan",
-      "kdeiTitle": "Hotline KDEI Taipei (WhatsApp)",
-      "whatsapp": "Chat lewat WhatsApp",
-      "emergency": "Dalam keadaan darurat, hubungi 110 (polisi) atau 119 (pemadam kebakaran dan ambulans) terlebih dahulu."
-    },
     "emergencyUnverified": "Kami masih memastikan nomor-nomor ini ke sumber resmi. Gunakan tautan resmi untuk mengeceknya.",
     "lineTypes": {
       "information": "Layanan informasi, bukan untuk darurat",
@@ -311,6 +310,25 @@
       "emptyText": "Coba jenis atau area lain, atau hapus filter untuk melihat semuanya.",
       "suggestPlace": "Usulkan tempat",
       "nearCampus": "Dekat {{campuses}}"
+    },
+    "helpLink": "Butuh pendampingan atau ingin melaporkan masalah? Cari bantuan"
+  },
+  "help": {
+    "label": "Butuh bantuan?",
+    "title": "Laporkan masalah atau minta pendampingan",
+    "text": "Mahasiswa Indonesia di kampus-kampus kami dapat meminta bantuan, pendampingan, atau konsultasi kepada PPI Hsinchu. Laporan hanya ditangani oleh pengurus PPI Hsinchu yang ditunjuk dan tidak dibagikan tanpa persetujuanmu. Kami membalas dalam 2×24 jam.",
+    "openForm": "Buka formulir pengaduan",
+    "kdeiTitle": "Hotline KDEI Taipei (WhatsApp)",
+    "whatsapp": "Chat lewat WhatsApp",
+    "emergencyTitle": "Nomor darurat",
+    "emergency": "Dalam keadaan darurat, hubungi 110 atau 119 terlebih dahulu. Ketuk nomor untuk menelepon.",
+    "call": "Telepon",
+    "allHotlines": "Semua layanan di Kesehatan & Darurat",
+    "numbers": {
+      "police": "Polisi",
+      "fire-ambulance": "Pemadam & ambulans",
+      "protection-hotline": "Kekerasan & pelecehan",
+      "mental-health-hotline": "Kesehatan mental"
     }
   },
   "gallery": {
@@ -374,6 +392,7 @@
     "navLabel": "Footer",
     "explore": "Jelajahi",
     "currentCabinet": "Kabinet saat ini",
-    "backToTop": "Kembali ke atas"
+    "backToTop": "Kembali ke atas",
+    "helpLink": "Butuh bantuan? Laporkan masalah"
   }
 }

@@ -1,5 +1,5 @@
 import { sponsoredListings } from '../data/localBusinesses.js'
-import { resourceCategories, resourceTypes } from '../data/resources.js'
+import { reportProblem, resourceCategories, resourceTypes } from '../data/resources.js'
 import { locationGroups, regions, universities } from '../data/universities.js'
 import { assetPath } from './assetPath.js'
 import { getTodayString } from './eventHelpers.js'
@@ -583,4 +583,24 @@ export function campusTagText(place, languageCode) {
     .map((university) => localize(university.tagName ?? university.shortName, languageCode))
     .filter(Boolean)
     .join(' / ')
+}
+
+/*
+ * The tap-to-call row of the "Need help?" section: the hotlines listed in
+ * reportProblem.emergencyNumbers, looked up in the resource categories so
+ * each number is written only once. Gives [{ id, name, phone }].
+ */
+export function getHelpNumbers() {
+  const items = resourceCategories.flatMap((category) => category.items ?? [])
+  return (reportProblem.emergencyNumbers ?? [])
+    .map((id) => {
+      const item = items.find((candidate) => candidate?.id === id)
+      const phone = item ? parsePhone(item.phone, id) : null
+      if (!phone) {
+        warn(`Help section: no hotline with id "${id}" and a valid phone number.`)
+        return null
+      }
+      return { id, name: item.name, phone }
+    })
+    .filter(Boolean)
 }
