@@ -23,12 +23,12 @@
  *     additionalDates: ['2026-11-20', '2026-11-21', '2026-11-22'],
  *
  * The website sorts the dates and joins consecutive days automatically:
- *     English     November 14, 20–22, 2026
+ *     English     14, 20–22 November 2026
  *     Indonesian  14, 20–22 November 2026
  *     Chinese     2026年11月14日、20日至22日
  * Dates in other months or years work too, for example
  *     date: '2026-12-30', additionalDates: ['2026-12-31', '2027-01-02'],
- *     -> December 30–31, 2026; January 2, 2027
+ *     -> 30–31 December 2026; 2 January 2027
  * In the archive, an event on dates in two years appears under both years.
  * Leave "additionalDates" out (or []) for a one-day event; it then shows a
  * single date exactly as before.
@@ -155,6 +155,12 @@
  *                     readers. Leave it out (or []) and nothing is shown.
  *   mediaPartners   - optional: the same, for media partners. Shown as a
  *                     separate group under "Media Partners".
+ *   series          - optional: the name of the recurring event this belongs
+ *                     to, the same every year, e.g.
+ *                       series: { en: 'Hsinchu Open', id: 'Hsinchu Open', 'zh-TW': 'Hsinchu Open' },
+ *                     Events with a series appear in the "What usually happens
+ *                     each year" timeline, shown while no event is coming up.
+ *                     Leave it out for one-off events.
  *   isSample        - true marks placeholder content with a "Sample" label.
  *                     Remove this line for real events.
  *
@@ -297,6 +303,7 @@ export const events = [
       },
     ],
 
+    series: { en: 'Hsinchu Open', id: 'Hsinchu Open', 'zh-TW': 'Hsinchu Open' },
     organizer: 'PPI Hsinchu',
     cabinet: 'Kabinet Karya Raya',
     summary: {
@@ -306,11 +313,7 @@ export const events = [
     },
     poster: 'images/events/kabinet_karyaraya_2627/hsinchu_open_2026.png',
     registrationUrl: 'https://forms.gle/9SnnTBPyH7jkdcSk6',
-    // TODO: Paste the Hsinchu Open 2026 Google Drive folder link here, e.g.
-    // 'https://drive.google.com/drive/folders/...' (set to "Anyone with the link").
-    // Until then the button shows "Documentation coming soon".
-    documentationUrl: '',
-    // TODO: Paste the Hsinchu Open 2026 trailer link here.
+    documentationUrl: 'https://drive.google.com/drive/folders/1o6S3Bvfc9GYJhAJtfpwBP5GKTahCr1bS?usp=sharing',
     trailerYoutubeUrl: 'https://youtu.be/0sWlnrB-1Ls?si=IsKS2q9Y5XuMM_gA',
     sponsors: [
       { name: 'NTHU Office of Global Affairs', logo: 'images/events/kabinet_karyaraya_2627/open_2026/sponsor/NTHU OGA - Logo.png' },
@@ -347,6 +350,7 @@ export const events = [
       id: 'Gratis',
       'zh-TW': '免費',
     },
+    series: { en: 'Freshmen Orientation', id: 'Orientasi Mahasiswa Baru', 'zh-TW': '新生說明會' },
     organizer: 'PPI Hsinchu',
     cabinet: 'Kabinet Karya Raya',
     summary: {
@@ -374,6 +378,7 @@ export const events = [
       id: 'Gratis',
       'zh-TW': '免費',
     },
+    series: { en: 'PPIH Talk', id: 'PPIH Talk', 'zh-TW': 'PPIH 開講' },
     organizer: 'PPI Hsinchu',
     cabinet: 'Kabinet Karya Raya',
     summary: {
@@ -383,6 +388,9 @@ export const events = [
     },
     poster: 'images/events/kabinet_karyaraya_2627/ppihtalk.png',
     registrationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSeHbburj6yGHp0lhYLLTQttb-Tfepr21mBpqUPIe25A8yZiUA/viewform?usp=preview',
+    // TODO: Paste the PPIH Talk #1 Google Drive folder link here, e.g.
+    // 'https://drive.google.com/drive/folders/...' (set to "Anyone with the link").
+    // Until then the event shows "Documentation coming soon".
     documentationUrl: '',
   },
   {
@@ -400,6 +408,7 @@ export const events = [
       id: 'Gratis',
       'zh-TW': '免費',
     },
+    series: { en: 'Explore Hsinchu', id: 'Jelajah Hsinchu', 'zh-TW': '玩轉新竹' },
     organizer: 'PPI Hsinchu',
     cabinet: 'Kabinet Karya Raya',
     summary: {
@@ -421,10 +430,12 @@ export const events = [
     date: '2026-05-23',
     time: '10:00–21:00 (GMT+8)',
     venue: 'Xinshe Castle, National Taiwan Museum of Fine Arts, Shen Ji New Village, Yizhong Night Market',
+    // The discount from NT$1,100 is written out in "fees" below, so no
+    // crossed-out price is needed here.
     fee: {
-      en: 'Student/Non-student: N̶T̶$̶ ̶1̶1̶0̶0̶ → NT$ 989 | Children (<12 tahun): NT$ 889',
-      id: 'Student/Non-student: N̶T̶$̶ ̶1̶1̶0̶0̶ → NT$ 989 | Children (<12 tahun): NT$ 889',
-      'zh-TW': '學生／一般民眾：NT$ 1,100 → NT$ 989 | 兒童（未滿12歲）：NT$ 889',
+      en: 'Student/Non-student: NT$989 | Children (under 12): NT$889',
+      id: 'Mahasiswa/Umum: NT$989 | Anak-anak (di bawah 12 tahun): NT$889',
+      'zh-TW': '學生／一般民眾：NT$989｜兒童（未滿12歲）：NT$889',
     },
     feeShort: {
       en: 'NT$889–989',
@@ -454,6 +465,7 @@ export const events = [
         price: 'NT$889',
       },
     ],
+    series: { en: 'Eat And Trip', id: 'Eat And Trip', 'zh-TW': 'Eat And Trip' },
     organizer: 'PPI Hsinchu',
     cabinet: 'Kabinet Harmoni',
     summary: {
@@ -466,3 +478,21 @@ export const events = [
     documentationUrl: 'https://drive.google.com/drive/folders/1n2z_LMhitenl0bV1m0gNXTQmMyHEcnYk?usp=sharing',
   },
 ]
+
+/*
+ * TENTATIVE EVENTS
+ * ----------------
+ * Events that are planned but have no date yet: only a name and a month.
+ * They are listed under "Upcoming" as "Tentative · <month>" with "Details
+ * coming soon", and disappear by themselves once their month has passed.
+ * When the date is confirmed, move the event to the "events" list above
+ * (with its full details) and delete it here.
+ *
+ *     {
+ *       id: 'eat-and-trip-2027',
+ *       title: { en: 'Eat And Trip 2027', id: 'Eat And Trip 2027', 'zh-TW': 'Eat And Trip 2027' },
+ *       month: '2027-05',               // 'YYYY-MM'
+ *     },
+ */
+export const tentativeEvents = []
+

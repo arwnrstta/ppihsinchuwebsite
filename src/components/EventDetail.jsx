@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { assetPath } from '../utils/assetPath.js'
+import { responsiveImage } from '../utils/responsiveImage.js'
 import {
   buildFeeTable,
   formatEventDate,
@@ -279,7 +279,7 @@ function LogoTile({ logo }) {
   return (
     <li className={`event-detail__logo ${shape}`} title={logo.name}>
       <img
-        src={assetPath(logo.logo)}
+        {...responsiveImage(logo.logo, { sizes: '(max-width: 600px) 90vw, 400px' })}
         alt={logo.name}
         loading="lazy"
         decoding="async"

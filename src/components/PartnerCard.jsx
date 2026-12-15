@@ -31,6 +31,7 @@ export default function PartnerCard({ partner, headingLevel: Heading = 'h3' }) {
           src={assetPath(partner.logo)}
           alt={t('partners.logoAlt', { name: partner.name })}
           loading="lazy"
+          decoding="async"
         />
       </div>
       <Heading className="partner-card__name">{partner.name}</Heading>

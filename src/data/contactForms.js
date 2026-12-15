@@ -84,7 +84,7 @@ export const contactFormTypes = [
       {
         name: 'organization',
         label: {
-          en: 'Company or organization',
+          en: 'Company or organisation',
           id: 'Perusahaan atau organisasi',
           'zh-TW': '公司或團體',
         },

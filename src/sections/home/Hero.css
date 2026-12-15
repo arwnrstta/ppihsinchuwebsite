@@ -161,3 +161,13 @@
     font-size: 0.98rem;
   }
 }
+
+/*
+ * Narrow phones: the left roof tip would run into the Chinese name, so the
+ * gate starts just below it instead of overlapping.
+ */
+@media (max-width: 480px) {
+  .hero__stage {
+    margin-top: 0.75rem;
+  }
+}

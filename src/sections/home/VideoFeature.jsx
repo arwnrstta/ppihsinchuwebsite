@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import Icon from '../../components/Icon.jsx'
 import Reveal from '../../components/Reveal.jsx'
 import { featuredVideo } from '../../config/site.js'
-import { assetPath } from '../../utils/assetPath.js'
+import { responsiveImage } from '../../utils/responsiveImage.js'
 import './VideoFeature.css'
 
 /*
@@ -51,9 +51,10 @@ export default function VideoFeature() {
           ) : (
             <>
               <img
-                src={assetPath(coverImage)}
+                {...responsiveImage(coverImage, { sizes: '(max-width: 1240px) 100vw, 1200px' })}
                 alt={t('video.coverAlt')}
                 loading="lazy"
+                decoding="async"
                 width="1200"
                 height="800"
               />

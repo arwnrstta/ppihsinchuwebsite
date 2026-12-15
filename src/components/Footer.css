@@ -75,8 +75,9 @@
 }
 
 .footer__links a {
-  display: inline-block;
-  padding-block: 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
   opacity: 0.85;
   transition: opacity var(--duration-fast) var(--ease-smooth);
@@ -113,6 +114,9 @@
 }
 
 .footer__bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
 }
 

@@ -195,6 +195,27 @@ import { tags } from './resourceTags.js'
  * WHEN A NEW VOLUME IS PUBLISHED
  *   Update "title", "edition", "url" and the thumbnail.
  */
+/*
+ * NEED HELP? REPORT A PROBLEM
+ * ---------------------------
+ * The block at the bottom of the Student Resources section (also linked
+ * from Connect With Us). Its texts are in src/locales/, under
+ * "resources" -> "report".
+ *
+ *   formUrl  - the complaint form, opened in a new tab
+ *   hotlines - WhatsApp numbers shown under it: the number as visitors
+ *              should read it, and its wa.me link (digits only, with the
+ *              country code and no "+").
+ */
+export const reportProblem = {
+  formUrl:
+    'https://docs.google.com/forms/d/e/1FAIpQLSdcZ1h2uLC36yUfncrq4maHcw68dUZCUtXTM3JeDsgeDas9Iw/viewform',
+  hotlines: [
+    { number: '+886 901 132 000', whatsappUrl: 'https://wa.me/886901132000' },
+    { number: '+886 987 587 000', whatsappUrl: 'https://wa.me/886987587000' },
+  ],
+}
+
 export const guidebook = {
   title: 'Jelajah Hsinchu Vol. 1',
   edition: { en: 'Fall 2026', id: 'Musim Gugur 2026', 'zh-TW': '2026 秋季' },
@@ -521,6 +542,8 @@ export const resourceCategories = [
           { label: 'Far EasTone', url: 'https://www.fetnet.net/' },
           { label: 'Taiwan Mobile', url: 'https://www.taiwanmobile.com/' },
         ],
+        // Written in the same review as the other guides (commit e7aabc7).
+        lastVerified: '2026-10-17',
       },
       {
         id: 'local-services',
@@ -667,7 +690,7 @@ export const resourceCategories = [
         text: 'If you move, you must report your new residence address to the National Immigration Agency within 15 days. Late reporting can be fined.',
         steps: [
           'Prepare proof of your new address, such as your rental agreement or a dormitory certificate, together with your passport and ARC.',
-          'Apply through the NIA Student Online Application System, or at the NIA service center for your new area.',
+          'Apply through the NIA Student Online Application System, or at the NIA service centre for your new area.',
           'Once your ARC is updated, tell your university so that its records match.',
         ],
         websiteUrl: 'https://coa.immigration.gov.tw/coa-frontend/student/entry',
@@ -1067,6 +1090,27 @@ export const resourceCategories = [
         },
         websiteUrl: 'https://www.mohw.gov.tw/',
         lastVerified: '2026-10-17',
+      },
+      {
+        id: 'protection-hotline',
+        type: 'emergency',
+        icon: 'shield',
+        lineType: 'support',
+        name: {
+          en: 'Protection hotline',
+          id: 'Layanan perlindungan',
+          'zh-TW': '113 保護專線',
+        },
+        phone: '113',
+        description: {
+          en: 'For domestic violence, abuse, and sexual violence or harassment, from the Ministry of Health and Welfare. Open 24 hours.',
+          id: 'Untuk kekerasan dalam rumah tangga, kekerasan atau penganiayaan, serta kekerasan atau pelecehan seksual, dari Ministry of Health and Welfare. Buka 24 jam.',
+          'zh-TW': '衛生福利部提供，協助家庭暴力、虐待，以及性暴力或性騷擾事件。24 小時服務。',
+        },
+        // The ministry's Department of Protective Services, which runs 113.
+        // TODO: link a page about the 113 hotline itself once one is found
+        // (none could be found on 2026-12-15), then add lastVerified.
+        websiteUrl: 'https://dep.mohw.gov.tw/DOPS/',
       },
       {
         id: 'anti-fraud-hotline',

@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocalize } from '../utils/localize.js'
 import { hasActions, hasGuideContent } from '../utils/resourceHelpers.js'
+import { responsiveImage } from '../utils/responsiveImage.js'
 import Icon from './Icon.jsx'
 import { ResourceActions, ResourceFacts } from './ResourceDetails.jsx'
 import ResourceGuide from './ResourceGuide.jsx'
@@ -66,7 +67,12 @@ export default function ResourceCard({ resource, categoryTitle }) {
     <article className={classNames}>
       {isPlace && resource.image && (
         <div className="resource-card__photo">
-          <img src={resource.image} alt={localizeText(resource.imageAlt)} loading="lazy" />
+          <img
+            {...responsiveImage(resource.image, { sizes: '(max-width: 760px) 100vw, 400px' })}
+            alt={localizeText(resource.imageAlt)}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       )}
 
@@ -88,7 +94,7 @@ export default function ResourceCard({ resource, categoryTitle }) {
       <div className="resource-card__header">
         {!isPlace && resource.image && (
           <div className="resource-card__logo">
-            <img src={resource.image} alt={localizeText(resource.imageAlt)} loading="lazy" />
+            <img src={resource.image} alt={localizeText(resource.imageAlt)} loading="lazy" decoding="async" />
           </div>
         )}
         <h4 className="resource-card__name">

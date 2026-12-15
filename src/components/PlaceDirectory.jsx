@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { resourceTypes } from '../data/resources.js'
 import { regions } from '../data/universities.js'
 import { useLocalize } from '../utils/localize.js'
+import { responsiveImage } from '../utils/responsiveImage.js'
 import {
   campusTagText,
   getLocationGroups,
@@ -75,7 +76,15 @@ function PlacePhoto({ src, alt, icon, onOpen, openLabel }) {
     )
   }
 
-  const image = <img src={src} alt={alt} loading="lazy" onError={() => setFailedSrc(src)} />
+  const image = (
+    <img
+      {...responsiveImage(src, { sizes: '(max-width: 760px) 100vw, 50vw' })}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailedSrc(src)}
+    />
+  )
 
   return onOpen ? (
     <button type="button" className="place-photo place-photo--button" onClick={onOpen} aria-label={openLabel}>
@@ -189,7 +198,8 @@ function FeaturedPlaceCard({ place }) {
   ].map((photo, index) => ({
     ...photo,
     alt: photo.alt || t('resources.photoNumber', { name, number: index + 1 }),
-    caption: name,
+    // Shown in bold under the photo, like a gallery photo's event name.
+    eventName: name,
   }))
   const galleryOffset = place.imageSource ? 1 : 0
   const thumbnails = place.gallery.slice(0, 4)
@@ -215,7 +225,7 @@ function FeaturedPlaceCard({ place }) {
                   onClick={() => setPhotoIndex(galleryOffset + index)}
                   aria-label={t('resources.photoNumber', { name, number: galleryOffset + index + 1 })}
                 >
-                  <img src={photo.url} alt="" loading="lazy" />
+                  <img src={photo.url} alt="" loading="lazy" decoding="async" />
                   {index === thumbnails.length - 1 && hiddenCount > 0 && (
                     <span className="featured-place__more" aria-hidden="true">
                       +{hiddenCount}

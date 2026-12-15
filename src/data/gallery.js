@@ -25,6 +25,12 @@
  *     title - (optional) the event or occasion, e.g. 'Hsinchu Open 2025'.
  *             Shown with the photo, together with its year.
  *             Several photos can share a title. Leave it out when unsure.
+ *     caption - (optional) a short line shown under the event name, e.g.
+ *             'Badminton doubles final'. Leave it out when not needed.
+ *     date  - (optional) 'YYYY-MM-DD', the day the photo was taken. Photos
+ *             with a date are shown newest first within their year; photos
+ *             without one follow in the order they are written here. So
+ *             write each year's photos with the newest at the top.
  *     alt   - a short description of what is in the photo. It is never
  *             shown on the page; screen readers read it to visitors who
  *             cannot see the photo. Describe the scene, not the event name.

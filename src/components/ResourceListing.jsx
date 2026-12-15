@@ -27,7 +27,7 @@ export default function ResourceListing({ listing }) {
     <li className={`resource-listing ${listing.sponsored ? 'resource-listing--sponsored' : ''}`}>
       {listing.image && (
         <div className="resource-listing__logo">
-          <img src={listing.image} alt={localizeText(listing.imageAlt)} loading="lazy" />
+          <img src={listing.image} alt={localizeText(listing.imageAlt)} loading="lazy" decoding="async" />
         </div>
       )}
 

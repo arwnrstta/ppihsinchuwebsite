@@ -128,25 +128,6 @@ function monthName(month, locale) {
 }
 
 /*
- * One year's dates, month first: "November 14, 20–22, 2026".
- * The month is repeated only when it changes: "November 30 – December 2, 2026".
- */
-function formatMonthFirst({ year, ranges }, locale) {
-  let currentMonth = null
-  const withMonth = (part) => {
-    const text = part.month === currentMonth ? `${part.day}` : `${monthName(part.month, locale)} ${part.day}`
-    currentMonth = part.month
-    return text
-  }
-  const parts = ranges.map(({ start, end }) => {
-    if (start.text === end.text) return withMonth(start)
-    if (start.month === end.month) return `${withMonth(start)}–${end.day}`
-    return `${withMonth(start)} – ${withMonth(end)}`
-  })
-  return `${parts.join(', ')}, ${year}`
-}
-
-/*
  * One year's dates, day first: "14, 20–22 November 2026".
  * The month follows the last day of each month: "30 November – 2 Desember 2026".
  */
@@ -190,17 +171,16 @@ function formatChinese(yearGroups) {
 }
 
 /*
- * Writes an event's date(s) in the visitor's language.
+ * Writes an event's date(s) in the visitor's language. Every date on the
+ * website (event cards, the featured event, the details window, the
+ * homepage and "Last checked on") goes through here, so they all match.
  *
- * One date (no additionalDates) - exactly as before:
- *   '2027-03-14' -> '14 March 2027' (English), '14 Maret 2027' (Indonesian),
- *                   '2027年3月14日' (Chinese)
- *
- * Several dates - sorted, with consecutive days combined:
- *   English:    November 14, 20–22, 2026
- *   Indonesian: 14, 20–22 November 2026
- *   Chinese:    2026年11月14日、20日至22日
- * Dates in different years are separated by "; " (English, Indonesian).
+ * English and Indonesian write the day first; Chinese uses its own order:
+ *   One date:      16 October 2026 · 16 Oktober 2026 · 2026年10月16日
+ *   Several dates: 14, 20–22 November 2026 · 14, 20–22 November 2026 ·
+ *                  2026年11月14日、20日至22日
+ * Consecutive days are combined, and dates in different years are
+ * separated by "; " (English, Indonesian).
  *
  * Returns '' when the event has no date yet, so the caller can show its own
  * "Date to be announced" text.
@@ -211,19 +191,9 @@ export function formatEventDate(event, languageCode) {
   const language = languages.find((item) => item.code === languageCode)
   const locale = language?.dateLocale ?? 'en-GB'
 
-  if (dates.length === 1) {
-    const { year, month, day } = toParts(dates[0])
-    return new Date(year, month - 1, day).toLocaleDateString(locale, {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    })
-  }
-
   const yearGroups = groupByYear(toRanges(dates))
   if (languageCode === 'zh-TW') return formatChinese(yearGroups)
-  const formatYear = languageCode === 'en' ? formatMonthFirst : formatDayFirst
-  return yearGroups.map((group) => formatYear(group, locale)).join('; ')
+  return yearGroups.map((group) => formatDayFirst(group, locale)).join('; ')
 }
 
 /* ---------- Venues ---------- */
@@ -356,6 +326,50 @@ export function getUpcomingEvents(events) {
       return first.next.localeCompare(second.next)
     })
     .map(({ event }) => event)
+}
+
+/*
+ * "What usually happens each year": one entry per recurring event (events
+ * with a "series"), in the month it last took place. Sorted like the
+ * academic year, from August to July. Returns [{ month, series }], where
+ * month is 1-12 and series is the (not yet translated) series name.
+ */
+export function getYearlyTimeline(events) {
+  const latest = new Map()
+  for (const event of events) {
+    const first = getEventDates(event)[0]
+    const name = event.series?.en ?? event.series
+    if (!first || !name) continue
+    const known = latest.get(name)
+    if (!known || known.date < first) latest.set(name, { date: first, series: event.series })
+  }
+  const academicOrder = (month) => (month + 12 - 8) % 12
+  return [...latest.values()]
+    .map(({ date, series }) => ({ month: Number(date.slice(5, 7)), series }))
+    .sort((first, second) => academicOrder(first.month) - academicOrder(second.month))
+}
+
+/* Tentative events whose month has not passed yet, soonest first. */
+export function getTentativeEvents(list, today = getTodayString()) {
+  const thisMonth = today.slice(0, 7)
+  return (list ?? [])
+    .filter((event) => /^\d{4}-\d{2}$/.test(event?.month ?? '') && event.month >= thisMonth)
+    .sort((first, second) => first.month.localeCompare(second.month))
+}
+
+/*
+ * A month in the visitor's language. With a year ('2027-05'):
+ * "May 2027", "Mei 2027", "2027年5月". With only a month number (5):
+ * "May", "Mei", "5月".
+ */
+export function formatMonth(month, languageCode) {
+  const language = languages.find((item) => item.code === languageCode)
+  const locale = language?.dateLocale ?? 'en-GB'
+  if (typeof month === 'number') {
+    return new Date(2000, month - 1, 1).toLocaleDateString(locale, { month: 'long' })
+  }
+  const [year, monthNumber] = month.split('-').map(Number)
+  return new Date(year, monthNumber - 1, 1).toLocaleDateString(locale, { month: 'long', year: 'numeric' })
 }
 
 /* Past events, the one that ended most recently first. */

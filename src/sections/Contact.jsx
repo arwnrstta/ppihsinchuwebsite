@@ -37,6 +37,13 @@ export default function Contact() {
 
           <h3 className="contact__social-heading">{t('contact.follow')}</h3>
           <SocialLinks variant="cards" />
+
+          {/* Leads to "Need help? Report a problem" in Student Resources. */}
+          <a href="#report-a-problem" className="contact__help-link">
+            <Icon name="shield" size={18} />
+            {t('contact.reportLink')}
+            <Icon name="arrowRight" size={18} />
+          </a>
         </Reveal>
 
         <Reveal delay={100}>

@@ -57,7 +57,7 @@ export const cabinet = {
   // One { en, id, 'zh-TW' } block per mission point.
   mission: [
     {
-      en: 'To make PPI Hsinchu a bridge that connects and brings together the Indonesian community in Hsinchu, including both students and working professionals, through meaningful upskilling programs and mutually supportive collaborations that contribute to the well-being of all.',
+      en: 'To make PPI Hsinchu a bridge that connects and brings together the Indonesian community in Hsinchu, including both students and working professionals, through meaningful upskilling programmes and mutually supportive collaborations that contribute to the well-being of all.',
       id: 'Menjadikan PPI Hsinchu sebagai jembatan yang merangkul seluruh komunitas diaspora di Hsinchu, baik pelajar maupun pekerja, melalui program-program peningkatan keterampilan (up-skilling) yang nyata dan kolaborasi yang saling mendukung demi kesejahteraan bersama.',
       'zh-TW': '讓 PPI Hsinchu 成為連結新竹印尼社群的橋樑，不論是學生還是職場人士，都能透過實用的技能提升課程與互助合作，共同成長，促進整體社群的福祉。',
     },
@@ -67,7 +67,7 @@ export const cabinet = {
       'zh-TW': '為學生創造更多機會，協助他們為畢業後在台灣的生活與職涯做好準備，包括提供勞動法規相關資訊、實務技能培訓，以及拓展專業人脈與職場交流的機會',
     },
     {
-      en: 'To strengthen PPI Hsinchu\'s role as a responsive organization that listens to the community, advocates for shared interests, and fosters a sense of national pride, while providing a safe and supportive home for all Indonesians in Hsinchu.',
+      en: 'To strengthen PPI Hsinchu\'s role as a responsive organisation that listens to the community, advocates for shared interests, and fosters a sense of national pride, while providing a safe and supportive home for all Indonesians in Hsinchu.',
       id: 'Memosisikan PPI Hsinchu sebagai garda utama yang responsif dalam menaungi aspirasi, melindungi kepentingan bersama, serta mempererat rasa nasionalisme. Organisasi harus hadir sebagai rumah yang aman dan suportif bagi seluruh warga Indonesia di Hsinchu.',
       'zh-TW': '強化 PPI Hsinchu 作為社群支持與溝通橋樑的角色，積極傾聽大家的聲音、維護共同權益，並凝聚對印尼的認同感與向心力，讓每一位在新竹的印尼人都能在這裡找到安心、溫暖且互相支持的歸屬感。',
     },

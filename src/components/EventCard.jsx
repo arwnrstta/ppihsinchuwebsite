@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { assetPath } from '../utils/assetPath.js'
+import { responsiveImage } from '../utils/responsiveImage.js'
 import { formatEventDate, hasStarted, isUpcoming } from '../utils/eventHelpers.js'
 import { useLocalize } from '../utils/localize.js'
 import CabinetLabel from './CabinetLabel.jsx'
@@ -21,9 +21,10 @@ export function EventPoster({ event }) {
     return (
       <img
         className="event-poster"
-        src={assetPath(event.poster)}
+        {...responsiveImage(event.poster, { sizes: '(max-width: 520px) 50vw, (max-width: 1100px) 33vw, 400px' })}
         alt={t('events.posterAlt', { title })}
         loading="lazy"
+        decoding="async"
       />
     )
   }

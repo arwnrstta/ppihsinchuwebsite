@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { assetPath } from '../utils/assetPath.js'
+import { responsiveImage } from '../utils/responsiveImage.js'
 import Icon from './Icon.jsx'
 import Modal from './Modal.jsx'
 import './Lightbox.css'
@@ -55,10 +55,11 @@ export default function Lightbox({ photos, index, onChangeIndex, onClose }) {
 
         {/* "key" replays the fade animation for each new photo. */}
         <figure key={photo.src} className="lightbox__figure fade-up">
-          <img src={assetPath(photo.src)} alt={photo.alt} />
+          <img {...responsiveImage(photo.src, { sizes: '90vw' })} alt={photo.alt} decoding="async" />
           <figcaption className="lightbox__caption">
             <span>
-              {photo.caption && <strong>{photo.caption}</strong>}
+              {photo.eventName && <strong>{photo.eventName}</strong>}
+              {photo.caption && <span>{photo.caption}</span>}
               {photo.albumTitle}
             </span>
             {/* aria-live announces "2 / 7" style progress to screen readers. */}

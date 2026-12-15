@@ -82,6 +82,7 @@ export default function VisionMission() {
             src={assetPath(cabinet.logo)}
             alt={cabinet.logoAlt}
             loading="lazy"
+            decoding="async"
             width="320"
             height="103"
           />

@@ -26,11 +26,31 @@
 
 .contact__email {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 0.6rem;
   font-weight: 600;
   color: var(--color-red);
   text-underline-offset: 4px;
+}
+
+/* "Need help or want to report a problem? →", below the social links. */
+.contact__help-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: 0.5rem;
+  font-weight: 700;
+  color: var(--color-crimson);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--duration-medium) var(--ease-smooth);
+}
+
+.contact__help-link:hover {
+  text-decoration-color: currentColor;
 }
 
 .contact__social-heading {

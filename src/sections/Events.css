@@ -120,15 +120,6 @@
   margin-top: 0.5rem;
 }
 
-.events__empty-featured {
-  display: grid;
-  gap: 0.5rem;
-  padding: 2rem;
-  border: 1.5px dashed var(--color-line);
-  border-radius: var(--radius-large);
-  color: var(--color-gray);
-}
-
 /* ----- Archive: filters + grid ----- */
 
 .events__archive {

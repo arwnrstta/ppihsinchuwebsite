@@ -106,8 +106,7 @@ export default function Committee() {
               // Members may share a position, so the list position is part of the key.
               key={`${member.position}-${index}`}
               member={member}
-              // The faint word behind each portrait stays in Indonesian.
-              watermark={activeDivision.shortName}
+              // No division watermark: the heading above already names it.
               index={index}
             />
           ))}

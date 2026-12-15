@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import PlaceholderBadge from '../../components/PlaceholderBadge.jsx'
 import { whoWeAre } from '../../data/about.js'
 import { useAutoSlideshow } from '../../hooks/useSlideshow.js'
-import { assetPath } from '../../utils/assetPath.js'
+import { responsiveImage } from '../../utils/responsiveImage.js'
 import { useLocalize } from '../../utils/localize.js'
 
 /*
@@ -44,9 +44,10 @@ export default function WhoWeAre() {
           above it fade in and out to crossfade between photos. */}
       <figure ref={photoRef} className="who-we-are__photo">
         <img
-          src={assetPath(whoWeAre.photos[0])}
+          {...responsiveImage(whoWeAre.photos[0], { sizes: '(max-width: 900px) 100vw, 50vw' })}
           alt={localizeText(whoWeAre.photoAlt)}
           loading="lazy"
+          decoding="async"
           width="1200"
           height="887"
         />
@@ -57,6 +58,7 @@ export default function WhoWeAre() {
                 key={index}
                 src={src}
                 alt=""
+                decoding="async"
                 className={`who-we-are__slide ${slideshow.front === index ? 'is-active' : ''}`}
               />
             ),

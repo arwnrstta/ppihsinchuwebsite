@@ -4,18 +4,21 @@ import CabinetLabel from '../components/CabinetLabel.jsx'
 import EventCard, { EventPoster } from '../components/EventCard.jsx'
 import EventDetail from '../components/EventDetail.jsx'
 import Icon from '../components/Icon.jsx'
+import NoUpcomingEvents, { TentativeEvents } from '../components/NoUpcomingEvents.jsx'
 import PlaceholderBadge from '../components/PlaceholderBadge.jsx'
 import Reveal from '../components/Reveal.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import Tabs from '../components/Tabs.jsx'
 import YoutubeSpotlight from '../components/YoutubeSpotlight.jsx'
-import { events } from '../data/events.js'
+import { events, tentativeEvents } from '../data/events.js'
 import {
   formatEventDate,
   getEventVenues,
   getEventYears,
   getPastEvents,
+  getTentativeEvents,
   getUpcomingEvents,
+  getYearlyTimeline,
   hasStarted,
 } from '../utils/eventHelpers.js'
 import { useLocalize } from '../utils/localize.js'
@@ -24,7 +27,10 @@ import './Events.css'
 /*
  * EVENTS
  * ------
- * 1. A large featured card for the nearest upcoming event.
+ * 1. A large featured card for the nearest upcoming event. While nothing is
+ *    coming up, NoUpcomingEvents takes its place: follow links, the most
+ *    recent event and the usual yearly timeline. Tentative events (name
+ *    and month only) are listed below either of them.
  * 2. A video or live stream from our YouTube channel (YoutubeSpotlight),
  *    hidden while no video is set in src/config/site.js.
  * 3. A grid of event cards with two filters: status and year.
@@ -96,11 +102,16 @@ export default function Events({ openEventId, onOpenEvent, onCloseEvent }) {
         {featuredEvent ? (
           <FeaturedEvent event={featuredEvent} onOpen={onOpenEvent} />
         ) : (
-          <Reveal className="events__empty-featured">
-            <p className="eyebrow">{t('events.upcoming')}</p>
-            <p>{t('events.noUpcoming')}</p>
-          </Reveal>
+          // Nothing coming up: follow links, the latest event and the usual yearly rhythm.
+          <NoUpcomingEvents
+            latestEvent={pastEvents[0]}
+            timeline={getYearlyTimeline(events)}
+            onOpen={onOpenEvent}
+          />
         )}
+
+        {/* Planned events without a date ("tentativeEvents" in src/data/events.js). */}
+        <TentativeEvents events={getTentativeEvents(tentativeEvents)} />
 
         {/* Our YouTube video or live stream ("youtubeSpotlight" in src/config/site.js). */}
         <YoutubeSpotlight />

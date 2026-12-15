@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { assetPath } from '../utils/assetPath.js'
+import { responsiveImage } from '../utils/responsiveImage.js'
 import './GalleryGrid.css'
 
 /*
@@ -9,7 +9,7 @@ import './GalleryGrid.css'
  * keeps its own shape, so landscape and portrait pictures mix naturally.
  *
  * Props:
- *   photos      - list of { src, alt, caption, albumTitle }. The texts have
+ *   photos      - list of { src, alt, eventName, caption, albumTitle }. The texts have
  *                 already been put into the visitor's language by Gallery.jsx.
  *   onOpenPhoto - called with the photo's position in the list when clicked
  *
@@ -29,9 +29,15 @@ export default function GalleryGrid({ photos, onOpenPhoto }) {
             onClick={() => onOpenPhoto(index)}
             aria-label={t('gallery.openPhoto', { description: photo.alt })}
           >
-            <img src={assetPath(photo.src)} alt={photo.alt} loading="lazy" />
+            <img
+              {...responsiveImage(photo.src, { sizes: '(max-width: 760px) 50vw, 33vw' })}
+              alt={photo.alt}
+              loading="lazy"
+              decoding="async"
+            />
             <span className="gallery-grid__caption">
-              {photo.caption && <strong>{photo.caption}</strong>}
+              {photo.eventName && <strong>{photo.eventName}</strong>}
+              {photo.caption && <span>{photo.caption}</span>}
               <span>{photo.albumTitle}</span>
             </span>
           </button>

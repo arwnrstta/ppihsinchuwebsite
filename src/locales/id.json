@@ -39,7 +39,7 @@
     "eyebrow": "Sorotan komunitas",
     "title": "Kehidupan di Hsinchu, dalam gerak.",
     "description": "Sekilas tentang pertemuan, perayaan, dan momen sehari-hari yang membuat komunitas ini terasa seperti rumah.",
-    "coverAlt": "Pertemuan komunitas di luar ruangan",
+    "coverAlt": "Foto bersama pengurus PPI Hsinchu 2026/2027 berbatik",
     "play": "Putar video",
     "comingSoon": "Video sorotan segera hadir"
   },
@@ -53,8 +53,9 @@
     },
     "events": {
       "label": "Kegiatan mendatang",
-      "fallbackTitle": "Hal baik terjadi saat kita bersama.",
-      "fallbackText": "Kegiatan baru akan diumumkan di sini."
+      "fallbackTitle": "Lihat keseruan kami selama ini.",
+      "fallbackText": "Kegiatan sebelumnya, foto, dan agenda rutin setiap tahun.",
+      "labelPast": "Kegiatan kami"
     },
     "community": {
       "label": "Komunitas kami",
@@ -83,9 +84,9 @@
     "campuses": {
       "eyebrow": "Kampus Naungan Kami",
       "heading": "8 Universitas, 1 Komunitas.",
-      "intro": "Kami menaungi {{count}} universitas di Hsinchu dan sekitarnya. Arahkan kursor ke penanda untuk melihat kampusnya, atau klik untuk mengunjungi situsnya.",
+      "intro": "Kami menaungi {{count}} universitas di Hsinchu dan sekitarnya. Arahkan kursor ke penanda untuk melihat kampusnya, atau ketuk atau klik penanda untuk mengunjungi situsnya.",
       "mapLabel": "Peta universitas tempat anggota PPI Hsinchu berkuliah",
-      "clickToVisit": "Klik untuk mengunjungi situs",
+      "clickToVisit": "Ketuk atau klik untuk mengunjungi situs",
       "visitWebsite": "Kunjungi situs",
       "zoomIn": "Perbesar",
       "zoomOut": "Perkecil",
@@ -174,7 +175,20 @@
     "registrationOpensSoon": "Pendaftaran segera dibuka",
     "viewDocumentation": "Lihat dokumentasi",
     "documentationSoon": "Dokumentasi segera hadir",
-    "noUpcoming": "Belum ada kegiatan mendatang. Jadwal baru akan diumumkan di sini.",
+    "empty": {
+      "title": "Belum ada kegiatan yang dijadwalkan.",
+      "text": "Kegiatan baru selalu diumumkan lebih dulu di Instagram kami. Follow kami atau gabung ke grup komunitas supaya langsung tahu begitu jadwalnya pasti.",
+      "followInstagram": "Follow Instagram kami",
+      "joinChat": "Gabung grup komunitas",
+      "latest": "Kegiatan terakhir",
+      "timelineTitle": "Agenda rutin setiap tahun",
+      "timelineNote": "Perkiraan waktu berdasarkan tahun-tahun sebelumnya, bukan jadwal pasti."
+    },
+    "tentative": {
+      "title": "Juga direncanakan",
+      "label": "Tentatif",
+      "detailsSoon": "Detail segera hadir"
+    },
     "youtube": {
       "live": "Sedang live",
       "upcoming": "Siaran langsung segera hadir",
@@ -183,7 +197,10 @@
       "play": "Putar video",
       "watchLive": "Tonton live",
       "watchOnYoutube": "Tonton di YouTube",
-      "visitChannel": "Kunjungi kanal kami"
+      "visitChannel": "Kunjungi kanal kami",
+      "replay": "Siaran ulang",
+      "watchReplay": "Tonton siaran ulangnya",
+      "thumbnailAlt": "Gambar mini video: {{title}}"
     },
     "archiveTitle": "Arsip kegiatan",
     "filterStatusLabel": "Saring kegiatan berdasarkan status",
@@ -247,6 +264,14 @@
     "listingCount_other": "{{count}} tempat",
     "allTypes": "Semua",
     "otherHotlines": "Layanan telepon lain yang berguna",
+    "report": {
+      "title": "Butuh bantuan? Laporkan masalah",
+      "text": "Mahasiswa Indonesia di kampus-kampus kami dapat meminta bantuan, pendampingan, atau konsultasi kepada PPI Hsinchu. Laporan hanya ditangani oleh pengurus PPI Hsinchu yang ditunjuk dan tidak dibagikan tanpa persetujuanmu. Kami membalas dalam 2×24 jam.",
+      "openForm": "Buka formulir pengaduan",
+      "kdeiTitle": "Hotline KDEI Taipei (WhatsApp)",
+      "whatsapp": "Chat lewat WhatsApp",
+      "emergency": "Dalam keadaan darurat, hubungi 110 (polisi) atau 119 (pemadam kebakaran dan ambulans) terlebih dahulu."
+    },
     "emergencyUnverified": "Kami masih memastikan nomor-nomor ini ke sumber resmi. Gunakan tautan resmi untuk mengeceknya.",
     "lineTypes": {
       "information": "Layanan informasi, bukan untuk darurat",
@@ -308,6 +333,7 @@
     "title": "Datang apa adanya. Bertahan karena komunitasnya.",
     "description": "Baik kamu baru tiba maupun sudah bertahun-tahun menyebut Hsinchu sebagai rumah, selalu ada tempat untukmu di sini. Mahasiswa, organisasi, dan sponsor dipersilakan menyapa.",
     "follow": "Ikuti kami",
+    "reportLink": "Butuh bantuan atau ingin melaporkan masalah?",
     "social": {
       "followUs": "Ikuti kami",
       "comingSoon": "Segera hadir"

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import Icon from '../../components/Icon.jsx'
 import { hero, site } from '../../config/site.js'
-import { assetPath } from '../../utils/assetPath.js'
+import { responsiveImage } from '../../utils/responsiveImage.js'
 import './Hero.css'
 
 /*
@@ -47,10 +47,11 @@ export default function Hero() {
       <div className="hero__stage">
         <img
           className="hero__image"
-          src={assetPath(hero.image)}
-          // Small screens load the small file; large screens load the sharp one.
-          srcSet={`${assetPath(hero.image)} 1024w, ${assetPath(hero.imageLarge)} 2048w`}
-          sizes="(max-width: 700px) 160vw, 100vw"
+          // WebP copies up to 1600 px wide: small screens load a small file.
+          {...responsiveImage(hero.imageLarge, {
+            maxWidth: 1600,
+            sizes: '(max-width: 700px) 160vw, 100vw',
+          })}
           alt={t('hero.imageAlt')}
           width="2048"
           height="1251"

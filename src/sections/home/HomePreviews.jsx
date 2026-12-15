@@ -7,7 +7,7 @@ import { hero } from '../../config/site.js'
 import { divisions } from '../../data/committee.js'
 import { events } from '../../data/events.js'
 import { useHoverSlideshow } from '../../hooks/useSlideshow.js'
-import { assetPath } from '../../utils/assetPath.js'
+import { responsiveImage } from '../../utils/responsiveImage.js'
 import { formatEventDate, getUpcomingEvents } from '../../utils/eventHelpers.js'
 import { useLocalize } from '../../utils/localize.js'
 import { countGalleryPhotos } from '../../utils/galleryHelpers.js'
@@ -86,7 +86,8 @@ export default function HomePreviews({ onShowAboutTab }) {
                 <YoutubeBackground videoId={trailerId} poster={nextEvent.trailerPoster} />
               )}
               <PreviewText
-                label={t('previews.events.label')}
+                // With nothing coming up, the card invites visitors to past events instead.
+                label={nextEvent ? t('previews.events.label') : t('previews.events.labelPast')}
                 title={
                   nextEvent
                     ? localizeText(nextEvent.title)
@@ -148,7 +149,13 @@ export default function HomePreviews({ onShowAboutTab }) {
 function SlideshowBackground({ image, slideshow }) {
   return (
     <>
-      <img src={assetPath(image)} alt="" loading="lazy" />
+      {/* Decorative: the card's own text says where it leads. */}
+      <img
+        {...responsiveImage(image, { sizes: '(max-width: 760px) 100vw, 66vw' })}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
       {slideshow.slides.map(
         (src, index) =>
           src && (
@@ -156,6 +163,7 @@ function SlideshowBackground({ image, slideshow }) {
               key={index}
               src={src}
               alt=""
+              decoding="async"
               className={`preview-card__slide ${slideshow.front === index ? 'is-active' : ''}`}
             />
           ),

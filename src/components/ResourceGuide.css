@@ -78,6 +78,9 @@
   text-underline-offset: 3px;
   transition: text-decoration-color var(--duration-fast) var(--ease-smooth);
   overflow-wrap: anywhere;
+  /* A 44px tap area without changing the spacing of the list. */
+  padding-block: 0.6rem;
+  margin-block: -0.6rem;
 }
 
 .resource-guide__link:hover {

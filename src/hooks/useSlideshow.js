@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { assetPath } from '../utils/assetPath.js'
+import { responsiveImage } from '../utils/responsiveImage.js'
+
+/* The URL of a photo's optimised copy (or the original when it has none). */
+const photoUrl = (path) => (path ? responsiveImage(path).src : '')
 
 /*
  * SLIDESHOWS
@@ -33,7 +36,7 @@ function shuffle(items) {
 
 /* Full, unique URLs of the photos. */
 function toUrls(images) {
-  return [...new Set((images ?? []).map(assetPath).filter(Boolean))]
+  return [...new Set((images ?? []).map(photoUrl).filter(Boolean))]
 }
 
 /*
@@ -155,7 +158,7 @@ const hoverQuery =
   '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
 
 export function useHoverSlideshow(images, defaultImage) {
-  const defaultUrl = assetPath(defaultImage)
+  const defaultUrl = photoUrl(defaultImage)
   // The default photo is already underneath, so it is not part of the rotation.
   const pool = useMemo(
     () => toUrls(images).filter((url) => url !== defaultUrl),

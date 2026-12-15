@@ -139,19 +139,38 @@ export const featuredVideo = {
  *                 or 'https://youtu.be/abc123XYZ00'. A scheduled stream can
  *                 be added before it starts: YouTube shows its countdown.
  *                 Leave '' to hide the whole block.
- *   status      - what the label above the title says:
- *                   'live'     -> red "Live now" label (use while streaming)
- *                   'upcoming' -> "Live stream coming soon"
- *                   'video'    -> "Featured video" (a normal video, or the
- *                                 recording once the stream has ended)
+ *   startsAt    - when the live stream starts, with the Taiwan time zone,
+ *   endsAt        e.g. '2026-11-22T21:00:00+08:00'. The label then changes
+ *                 by itself, using the visitor's clock:
+ *                   before startsAt     -> "Live stream coming soon"
+ *                   startsAt to endsAt  -> red "Live now" label
+ *                   after endsAt        -> "Replay" with "Watch the replay"
+ *                                          (or hidden: see afterEnd)
+ *                 Leave both out for a normal video ("Featured video").
+ *   afterEnd    - 'replay' (default) keeps the recording up after endsAt;
+ *                 'hide' removes the whole block once the stream is over.
  *   title       - heading next to the video, per language
  *   description - one or two sentences under the heading, per language
+ *   replayTitle, replayDescription - optional: used instead of title and
+ *                 description once the stream has ended.
  *
  * The "Visit our channel" button uses the YouTube link in socialLinks below.
  */
 export const youtubeSpotlight = {
   videoUrl: 'https://www.youtube.com/live/lQBJm4eIu-g',
-  status: 'live',
+  startsAt: '2026-11-14T09:00:00+08:00',
+  endsAt: '2026-11-22T23:59:00+08:00',
+  afterEnd: 'replay',
+  replayTitle: {
+    en: 'Hsinchu Open 2026: watch the replay',
+    id: 'Hsinchu Open 2026: tonton siaran ulangnya',
+    'zh-TW': 'Hsinchu Open 2026 直播回放',
+  },
+  replayDescription: {
+    en: 'Missed the matches? The live stream recording is on our YouTube channel. Subscribe to catch the next one live.',
+    id: 'Ketinggalan pertandingannya? Rekaman siaran langsungnya ada di kanal YouTube kami. Subscribe supaya bisa menonton siaran berikutnya secara langsung.',
+    'zh-TW': '錯過比賽了嗎？直播錄影已上傳至我們的 YouTube 頻道，記得訂閱，下次一起看直播！',
+  },
   title: {
     en: 'Watch Hsinchu Open 2026 live',
     id: 'Saksikan Hsinchu Open 2026 secara langsung',
@@ -196,6 +215,14 @@ export const socialLinks = [
 export const contact = {
   email: 'ppihsinchuorg@gmail.com',
   formEndpoint: 'https://formspree.io/f/mppqrnjp', //Formspree
+  /*
+   * The invite link to the community group chat (for example a LINE or
+   * WhatsApp group). While there are no upcoming events, the Events
+   * section shows a "Join the community chat" button with this link.
+   * Leave '' to hide the button.
+   * TODO: Add the community chat invite link.
+   */
+  communityChatUrl: '',
 }
 
 /*

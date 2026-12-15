@@ -39,7 +39,7 @@
     "eyebrow": "社群精選",
     "title": "新竹生活，動態呈現。",
     "description": "一窺那些讓這個社群有家的感覺的聚會、慶典與日常片刻。",
-    "coverAlt": "戶外的社群聚會",
+    "coverAlt": "PPI Hsinchu 2026/2027 幹部身穿蠟染服的團體照",
     "play": "播放影片",
     "comingSoon": "精選影片即將推出"
   },
@@ -53,8 +53,9 @@
     },
     "events": {
       "label": "即將舉行的活動",
-      "fallbackTitle": "聚在一起，好事就會發生。",
-      "fallbackText": "新活動將在這裡公布。"
+      "fallbackTitle": "看看我們最近在忙什麼。",
+      "fallbackText": "過往活動、照片，以及每年的例行活動。",
+      "labelPast": "我們的活動"
     },
     "community": {
       "label": "我們的社群",
@@ -83,9 +84,9 @@
     "campuses": {
       "eyebrow": "我們就讀的學校",
       "heading": "一個社群，橫跨多所校園。",
-      "intro": "我們的成員就讀於新竹及鄰近地區的 {{count}} 所大學。將游標移到標記上即可查看學校，點擊則可前往學校網站。",
+      "intro": "我們的成員就讀於新竹及鄰近地區的 {{count}} 所大學。將游標移到標記上即可查看學校，點一下標記則可前往學校網站。",
       "mapLabel": "PPI Hsinchu 成員就讀大學的地圖",
-      "clickToVisit": "點擊前往網站",
+      "clickToVisit": "點一下前往網站",
       "visitWebsite": "前往網站",
       "zoomIn": "放大",
       "zoomOut": "縮小",
@@ -176,7 +177,20 @@
     "registrationOpensSoon": "即將開放報名",
     "viewDocumentation": "查看活動紀錄",
     "documentationSoon": "活動紀錄即將上傳",
-    "noUpcoming": "目前沒有即將舉行的活動，新的日期將在這裡公布。",
+    "empty": {
+      "title": "目前還沒有排定的活動。",
+      "text": "新活動會先在我們的 Instagram 公布。追蹤我們或加入社群群組，活動確定後就能第一時間知道。",
+      "followInstagram": "追蹤我們的 Instagram",
+      "joinChat": "加入社群群組",
+      "latest": "最近一次活動",
+      "timelineTitle": "每年的例行活動",
+      "timelineNote": "依往年經驗推估的時間，並非確定日期。"
+    },
+    "tentative": {
+      "title": "其他規劃中的活動",
+      "label": "暫定",
+      "detailsSoon": "詳情即將公布"
+    },
     "youtube": {
       "live": "直播中",
       "upcoming": "直播即將開始",
@@ -185,7 +199,10 @@
       "play": "播放影片",
       "watchLive": "觀看直播",
       "watchOnYoutube": "在 YouTube 觀看",
-      "visitChannel": "前往我們的頻道"
+      "visitChannel": "前往我們的頻道",
+      "replay": "直播回放",
+      "watchReplay": "觀看直播回放",
+      "thumbnailAlt": "影片縮圖：{{title}}"
     },
     "archiveTitle": "活動紀錄",
     "filterStatusLabel": "依狀態篩選活動",
@@ -249,6 +266,14 @@
     "listingCount_other": "{{count}} 個地點",
     "allTypes": "全部",
     "otherHotlines": "其他實用專線",
+    "report": {
+      "title": "需要協助嗎？通報問題",
+      "text": "在我們各校就讀的印尼學生，都可以向 PPI Hsinchu 尋求協助、支持或諮詢。通報僅由 PPI Hsinchu 指定的幹部處理，未經你同意不會對外分享。我們會在 2×24 小時內回覆。",
+      "openForm": "開啟申訴表單",
+      "kdeiTitle": "駐台北印尼經濟貿易代表處（KDEI Taipei）熱線（WhatsApp）",
+      "whatsapp": "透過 WhatsApp 聯絡",
+      "emergency": "遇到緊急狀況，請先撥打 110（警察）或 119（消防與救護）。"
+    },
     "emergencyUnverified": "我們仍在向官方來源確認這些號碼，請透過官方連結再次確認。",
     "lineTypes": {
       "information": "諮詢專線，非緊急求助",
@@ -310,6 +335,7 @@
     "title": "做你自己就好，為這個社群留下來。",
     "description": "無論你剛抵達，還是已經把新竹當成家多年，這裡都有你的位置。歡迎學生、團體與贊助夥伴與我們聯繫。",
     "follow": "追蹤我們",
+    "reportLink": "需要協助或想通報問題嗎？",
     "social": {
       "followUs": "追蹤我們",
       "comingSoon": "即將推出"

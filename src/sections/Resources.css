@@ -29,6 +29,7 @@
 
 .resources__search input {
   flex: 1;
+  align-self: stretch;
   min-width: 0;
   border: 0;
   background: none;
@@ -92,7 +93,7 @@
 }
 
 .resources__type {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0.4rem 1rem;
   border: 1.5px solid var(--color-line);
   border-radius: var(--radius-pill);

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { assetPath } from '../utils/assetPath.js'
+import { responsiveImage } from '../utils/responsiveImage.js'
 import { useLocalize } from '../utils/localize.js'
 import Icon from './Icon.jsx'
 import Modal from './Modal.jsx'
@@ -110,12 +110,13 @@ export default function LeadershipCarousel({ records }) {
         <div className="leadership__photo">
           {record.photo ? (
             <img
-              src={assetPath(record.photo)}
+              {...responsiveImage(record.photo, { sizes: '(max-width: 900px) 100vw, 60vw' })}
               alt={t('about.leadership.photoAlt', {
                 cabinet: record.cabinetName || t('about.leadership.photoAltFallback'),
                 year: record.year,
               })}
               loading="lazy"
+              decoding="async"
             />
           ) : (
             <div className="leadership__photo-placeholder">

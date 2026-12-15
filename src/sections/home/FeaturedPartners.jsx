@@ -42,7 +42,7 @@ export default function FeaturedPartners() {
 
         <ul className="featured-partners__logos">
           {featuredPartners.map((partner, index) => {
-            const logo = <img src={assetPath(partner.logo)} alt={partner.name} loading="lazy" />
+            const logo = <img src={assetPath(partner.logo)} alt={partner.name} loading="lazy" decoding="async" />
 
             return (
               <Reveal

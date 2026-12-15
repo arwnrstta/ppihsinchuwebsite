@@ -335,6 +335,8 @@ p {
   border: 1.5px solid var(--color-line);
   border-radius: var(--radius-pill);
   background-color: var(--color-white);
+  /* Always dark text: the box stays white even inside dark sections. */
+  color: var(--color-charcoal);
   /* A small down arrow drawn on the right side of the select box. */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23242522' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;

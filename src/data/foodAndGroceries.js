@@ -86,14 +86,14 @@ import { tags } from './resourceTags.js'
 export const foodAndGroceries = [
   {
     id: 'lj',
-    name: 'Toko indonesia LJ印尼商店',
-    businessTypes: ['restaurant'],
-    tags: [tags.food, tags.halal],
+    name: 'Toko Indonesia LJ 印尼商店',
+    // An Indonesian grocery store, not a restaurant.
+    businessTypes: ['grocery'],
+    tags: [tags.groceries, tags.halal],
     address: 'No. 82號, Xinyuan St, Fenggong Village, East District, Hsinchu City, 300',
     region: 'hsinchu-city',
     // TODO: add nearbyUniversities once someone has checked which campuses
-    // this is convenient for. If it also sells groceries, add 'grocery'
-    // to businessTypes.
+    // this is convenient for.
     googleMapsUrl: 'https://maps.app.goo.gl/ZWNkcE5gBwKJRsPP7',
     phone: '0973787159',
     image: '/images/resources/restaurants/lj.png',

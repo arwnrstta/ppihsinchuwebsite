@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { assetPath } from '../utils/assetPath.js'
+import { responsiveImage } from '../utils/responsiveImage.js'
 import { useLocalize } from '../utils/localize.js'
 import Icon from './Icon.jsx'
 import './GuidebookTile.css'
@@ -31,9 +31,10 @@ export default function GuidebookTile({ guidebook }) {
     >
       <span className="guidebook-tile__cover">
         <img
-          src={assetPath(guidebook.thumbnail)}
+          {...responsiveImage(guidebook.thumbnail, { sizes: '(max-width: 760px) 60vw, 360px' })}
           alt={localizeText(guidebook.thumbnailAlt)}
           loading="lazy"
+          decoding="async"
           width="990"
           height="1400"
         />

@@ -39,7 +39,7 @@
     "eyebrow": "Community highlight",
     "title": "Life in Hsinchu, in motion.",
     "description": "A glimpse of the gatherings, celebrations, and everyday moments that make this community feel like home.",
-    "coverAlt": "A community gathering outdoors",
+    "coverAlt": "Group photo of the PPI Hsinchu 2026/2027 committee in batik",
     "play": "Play video",
     "comingSoon": "Highlight reel coming soon"
   },
@@ -53,8 +53,9 @@
     },
     "events": {
       "label": "Upcoming events",
-      "fallbackTitle": "Good things happen together.",
-      "fallbackText": "New events will be announced here."
+      "fallbackTitle": "See what we’ve been up to.",
+      "fallbackText": "Past events, photos, and what usually happens each year.",
+      "labelPast": "Our events"
     },
     "community": {
       "label": "Our community",
@@ -83,9 +84,9 @@
     "campuses": {
       "eyebrow": "Universities We Represent",
       "heading": "8 Universities, 1 Community.",
-      "intro": "We represent {{count}} universities in and around Hsinchu. Hover over a pin to see the school, or click it to visit its website.",
+      "intro": "We represent {{count}} universities in and around Hsinchu. Hover over a pin to see the school, or tap or click it to visit its website.",
       "mapLabel": "Map of the universities where PPI Hsinchu members study",
-      "clickToVisit": "Click to visit website",
+      "clickToVisit": "Tap or click to visit website",
       "visitWebsite": "Visit website",
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
@@ -177,7 +178,20 @@
     "registrationOpensSoon": "Registration opens soon",
     "viewDocumentation": "View documentation",
     "documentationSoon": "Documentation coming soon",
-    "noUpcoming": "No upcoming events right now. New dates will be announced here.",
+    "empty": {
+      "title": "No events on the calendar just yet.",
+      "text": "New events are announced on our Instagram first. Follow us, or join the community chat, to hear about them as soon as they’re confirmed.",
+      "followInstagram": "Follow us on Instagram",
+      "joinChat": "Join the community chat",
+      "latest": "Most recent event",
+      "timelineTitle": "What usually happens each year",
+      "timelineNote": "Typical timing based on past years, not confirmed dates."
+    },
+    "tentative": {
+      "title": "Also planned",
+      "label": "Tentative",
+      "detailsSoon": "Details coming soon"
+    },
     "youtube": {
       "live": "Live now",
       "upcoming": "Live stream coming soon",
@@ -186,7 +200,10 @@
       "play": "Play video",
       "watchLive": "Watch live",
       "watchOnYoutube": "Watch on YouTube",
-      "visitChannel": "Visit our channel"
+      "visitChannel": "Visit our channel",
+      "replay": "Replay",
+      "watchReplay": "Watch the replay",
+      "thumbnailAlt": "Video thumbnail: {{title}}"
     },
     "archiveTitle": "Event archive",
     "filterStatusLabel": "Filter events by status",
@@ -207,7 +224,7 @@
       "time": "Time",
       "venue": "Venue",
       "fee": "Fee",
-      "organizer": "Organizer",
+      "organizer": "Organiser",
       "registrationFees": "Registration Fees",
       "competition": "Competition",
       "earlyBird": "Early Bird",
@@ -251,6 +268,14 @@
     "listingCount_other": "{{count}} places",
     "allTypes": "All",
     "otherHotlines": "Other useful hotlines",
+    "report": {
+      "title": "Need help? Report a problem",
+      "text": "Indonesian students at our campuses can ask PPI Hsinchu for help, support, or advice. Reports are handled only by designated PPI Hsinchu officers and are not shared without your consent. We reply within 2×24 hours.",
+      "openForm": "Open the complaint form",
+      "kdeiTitle": "KDEI Taipei hotline (WhatsApp)",
+      "whatsapp": "Chat on WhatsApp",
+      "emergency": "In an emergency, call 110 (police) or 119 (fire and ambulance) first."
+    },
     "emergencyUnverified": "We are still confirming these numbers with official sources. Use the official links to double-check.",
     "lineTypes": {
       "information": "Information line, not for emergencies",
@@ -312,6 +337,7 @@
     "title": "Come as you are. Stay for the community.",
     "description": "Whether you’ve just arrived or you’ve called Hsinchu home for years, there’s a place for you here. Students, organisations, and sponsors are all welcome to say hello.",
     "follow": "Follow along",
+    "reportLink": "Need help or want to report a problem?",
     "social": {
       "followUs": "Follow us",
       "comingSoon": "Coming soon"

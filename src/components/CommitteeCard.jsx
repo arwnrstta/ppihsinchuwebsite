@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { assetPath } from '../utils/assetPath.js'
+import { responsiveImage } from '../utils/responsiveImage.js'
 import './CommitteeCard.css'
 
 /*
@@ -13,7 +13,9 @@ import './CommitteeCard.css'
  *
  * Props:
  *   member    - { name, position, photo } from the data file
- *   watermark - the faint vertical word behind the portrait (division name)
+ *   watermark - optional: a faint vertical word behind the portrait. Not
+ *               used in the division view, whose heading already names
+ *               the division.
  *   index     - position in the grid, used to stagger the entrance animation
  *
  * LANGUAGES
@@ -34,15 +36,16 @@ export default function CommitteeCard({ member, watermark, index = 0 }) {
   return (
     <article className="committee-card" style={{ '--card-index': index }}>
       <div className="committee-card__shape" aria-hidden="true">
-        <span className="committee-card__watermark">{watermark}</span>
+        {watermark && <span className="committee-card__watermark">{watermark}</span>}
       </div>
 
       {member.photo ? (
         <img
           className="committee-card__portrait"
-          src={assetPath(member.photo)}
+          {...responsiveImage(member.photo, { sizes: '(max-width: 600px) 50vw, 300px' })}
           alt={t('about.committee.portraitAlt', { name: displayName })}
           loading="lazy"
+          decoding="async"
         />
       ) : (
         <PortraitPlaceholder />
